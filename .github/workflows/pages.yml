@@ -23,7 +23,9 @@ jobs:
         with:
           node-version: 22
           cache: npm
-      - run: npm ci
+      # npm's lockfile omits two Linux-only WASI optional packages when it is
+      # refreshed on macOS; install resolves those platform packages on runner.
+      - run: npm install --no-audit --no-fund
       - run: npm run build
       - run: npm run export:static
       - uses: actions/upload-pages-artifact@v5
