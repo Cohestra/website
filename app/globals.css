@@ -27,11 +27,7 @@ main { overflow: hidden; }
   position: relative; z-index: 10;
 }
 .brand { display: inline-flex; align-items: center; gap: 13px; width: max-content; font-weight: 720; letter-spacing: .16em; font-size: 14px; }
-.brand-mark { width: 28px; height: 26px; position: relative; display: inline-block; }
-.brand-mark i { position: absolute; width: 12px; height: 12px; border: 2px solid var(--cyan); transform: rotate(45deg); border-radius: 2px; }
-.brand-mark i:nth-child(1) { left: 0; top: 7px; }
-.brand-mark i:nth-child(2) { left: 8px; top: 0; border-color: var(--violet); }
-.brand-mark i:nth-child(3) { left: 8px; bottom: 0; border-color: var(--mint); }
+.brand-mark { width: 30px; height: 30px; display: block; background: url("/favicon.svg") center / contain no-repeat; }
 nav { display: flex; align-items: center; gap: 34px; color: #c9d2e1; font-size: 13px; }
 nav a, footer a { transition: color .2s ease; }
 nav a:hover, footer a:hover { color: var(--cyan); }
