@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Documentation — Cohestra",
@@ -12,12 +13,12 @@ export default function DocsHome() {
   return (
     <main className="docs-shell">
       <header className="docs-header">
-        <a className="brand" href="/" aria-label="Cohestra home">
-          <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span>
+        <Link className="brand" href="/" aria-label="Cohestra home">
+          <span className="brand-mark" aria-hidden="true" />
           <span>COHESTRA</span>
-        </a>
+        </Link>
         <nav aria-label="Documentation navigation">
-          <a href="/">Home</a>
+          <Link href="/">Home</Link>
           <a href="/docs/dataflow">DataFlow</a>
           <a href="/docs/control-plane">Control Plane</a>
         </nav>

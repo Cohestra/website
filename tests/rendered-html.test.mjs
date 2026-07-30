@@ -37,3 +37,11 @@ test("homepage keeps each product on its own documentation route", async () => {
   assert.match(html, /href="\/docs\/control-plane"/);
   assert.doesNotMatch(html, /href="https:\/\/cohestra\.dev\/docs"/);
 });
+
+test("homepage uses the Cohestra mark for its icon and visible brand", async () => {
+  const response = await render("/");
+  const html = await response.text();
+  assert.match(html, /<link rel="icon" href="https:\/\/cohestra\.dev\/favicon\.svg"/);
+  assert.match(html, /<meta name="theme-color" content="#07101f"/);
+  assert.equal((html.match(/class="brand-mark" aria-hidden="true"/g) ?? []).length, 2);
+});

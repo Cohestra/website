@@ -72,11 +72,7 @@ export default function Home() {
     <main>
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Cohestra home">
-          <span className="brand-mark" aria-hidden="true">
-            <i />
-            <i />
-            <i />
-          </span>
+          <span className="brand-mark" aria-hidden="true" />
           <span>COHESTRA</span>
         </a>
         <nav aria-label="Main navigation">
@@ -239,7 +235,7 @@ export default function Home() {
 
       <footer>
         <a className="brand" href="#top" aria-label="Back to top">
-          <span className="brand-mark" aria-hidden="true"><i /><i /><i /></span><span>COHESTRA</span>
+          <span className="brand-mark" aria-hidden="true" /><span>COHESTRA</span>
         </a>
         <p>Open-source data infrastructure for systems that move.</p>
         <div><a href="/docs/dataflow">DataFlow docs</a><a href="/docs/control-plane">Control Plane docs</a><a href="https://github.com/Cohestra" target="_blank" rel="noreferrer">GitHub</a></div>

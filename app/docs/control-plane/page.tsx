@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 
 export const metadata: Metadata = {
   title: "Control Plane Documentation — Cohestra",
@@ -13,7 +14,7 @@ export default function ControlPlaneDocs() {
   return (
     <main className="docs-shell docs-article-shell">
       <header className="docs-header">
-        <a className="brand" href="/" aria-label="Cohestra home"><span className="brand-mark" aria-hidden="true"><i /><i /><i /></span><span>COHESTRA</span></a>
+        <Link className="brand" href="/" aria-label="Cohestra home"><span className="brand-mark" aria-hidden="true" /><span>COHESTRA</span></Link>
         <nav aria-label="Documentation navigation"><a href="/docs">All docs</a><a href="/docs/dataflow">DataFlow</a><a aria-current="page" href="/docs/control-plane">Control Plane</a></nav>
         <a className="header-github" href="https://github.com/Cohestra/cohestra-control-plane" target="_blank" rel="noreferrer">Repository <Arrow /></a>
       </header>
