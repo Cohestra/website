@@ -24,7 +24,7 @@ export const metadata: Metadata = {
   alternates: {
     canonical: "/",
   },
-  icons: { icon: "/favicon.svg" },
+  icons: { icon: "/favicon.svg?v=2" },
 };
 
 export const viewport = { themeColor: "#f5f5f7" };

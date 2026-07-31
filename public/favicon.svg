@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-labelledby="title">
   <title id="title">Cohestra</title>
-  <rect x="8" y="11" width="8" height="27" rx="3" fill="#E08A1E" opacity=".55"/>
+  <rect x="8" y="11" width="8" height="27" rx="3" fill="#EFC17E"/>
   <rect x="20" y="11" width="8" height="27" rx="3" fill="#6C5CE7"/>
-  <rect x="32" y="11" width="8" height="27" rx="3" fill="#E08A1E"/>
+  <rect x="32" y="11" width="8" height="27" rx="3" fill="#E58A17"/>
 </svg>
