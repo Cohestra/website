@@ -67,19 +67,21 @@ export default function Home() {
   return (
     <main id="top">
       <header className="site-header">
-        <a className="brand" href="#top">
-          <MedallionMark size={38} />
-          COHESTRA
-        </a>
-        <nav aria-label="Main navigation">
-          <a href="#capabilities">Capabilities</a>
-          <a href="#lineage">Lineage</a>
-          <a href="#compare">Compare</a>
-          <a href="#pricing">Pricing</a>
-        </nav>
-        <div className="navlinks">
-          <a className="btn outline" href="/docs">Docs</a>
-          <a className="btn solid" href="#pricing">Get started</a>
+        <div className="wrap">
+          <a className="brand" href="#top">
+            <MedallionMark size={38} />
+            COHESTRA
+          </a>
+          <nav aria-label="Main navigation">
+            <a href="#capabilities">Capabilities</a>
+            <a href="#lineage">Lineage</a>
+            <a href="#compare">Compare</a>
+            <a href="#pricing">Pricing</a>
+          </nav>
+          <div className="navlinks">
+            <a className="btn outline" href="/docs">Docs</a>
+            <a className="btn solid" href="#pricing">Get started</a>
+          </div>
         </div>
       </header>
 
