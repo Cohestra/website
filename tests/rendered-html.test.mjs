@@ -34,7 +34,7 @@ for (const [pathname, expected] of [
 test("get-started actions open the DataFlow app", async () => {
   const response = await render("/");
   const html = await response.text();
-  assert.match(html, /href="https:\/\/dataflow\.cohestra\.dev"/);
+  assert.match(html, /href="https:\/\/dataflow\.cohestra\.dev\/login"/);
   assert.doesNotMatch(html, /href="#pricing">Get started/);
 });
 

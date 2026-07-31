@@ -72,7 +72,7 @@ export default function Home() {
           </nav>
           <div className="navlinks">
             <a className="btn outline" href="/docs">Docs</a>
-            <a className="btn solid" href="https://dataflow.cohestra.dev">Get started</a>
+            <a className="btn solid" href="https://dataflow.cohestra.dev/login">Get started</a>
           </div>
         </div>
       </header>
@@ -88,7 +88,7 @@ export default function Home() {
               the ones that crash halfway.
             </p>
             <div className="cta-row">
-              <a className="btn solid" href="https://dataflow.cohestra.dev">Get started →</a>
+              <a className="btn solid" href="https://dataflow.cohestra.dev/login">Get started →</a>
               <a className="btn outline" href="https://github.com/Cohestra/cohestra-dataflow" target="_blank" rel="noreferrer">
                 View on GitHub
               </a>
@@ -341,14 +341,14 @@ export default function Home() {
               <div className="amount">$0<span>/mo</span></div>
               <div className="runs">500 workflow runs / mo</div>
               <ul><li>Visual canvas</li><li>Community support</li><li>1 environment</li></ul>
-              <a className="btn outline" href="https://dataflow.cohestra.dev">Start free</a>
+              <a className="btn outline" href="https://dataflow.cohestra.dev/login">Start free</a>
             </div>
             <div className="price-card">
               <h3>Starter</h3>
               <div className="amount">$10<span>/mo</span></div>
               <div className="runs">10,000 workflow runs / mo</div>
               <ul><li>Everything in Free</li><li>Email support</li><li>Dev + prod environments</li></ul>
-              <a className="btn outline" href="https://dataflow.cohestra.dev">Start building</a>
+              <a className="btn outline" href="https://dataflow.cohestra.dev/login">Start building</a>
             </div>
             <div className="price-card pop">
               <span className="pop-badge">MOST POPULAR</span>
@@ -356,7 +356,7 @@ export default function Home() {
               <div className="amount">$20<span>/mo</span></div>
               <div className="runs">50,000 workflow runs / mo</div>
               <ul><li>Everything in Starter</li><li>Lineage + monitoring</li><li>30-day run history</li></ul>
-              <a className="btn solid" href="https://dataflow.cohestra.dev" style={{ background: "#fff", color: "var(--violet-deep)" }}>Get started</a>
+              <a className="btn solid" href="https://dataflow.cohestra.dev/login" style={{ background: "#fff", color: "var(--violet-deep)" }}>Get started</a>
             </div>
             <div className="price-card">
               <h3>Scale</h3>
