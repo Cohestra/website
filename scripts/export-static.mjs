@@ -12,8 +12,10 @@ const routes = [
   "/",
   "/docs",
   "/docs/dataflow",
-  "/docs/control-plane",
-  "/docs/getting-started",
+  "/docs/dataflow/architecture",
+  "/docs/dataflow/setup",
+  "/docs/dataflow/deployment-gcp",
+  "/docs/dataflow/connectors",
 ];
 
 await rm(out, { recursive: true, force: true });

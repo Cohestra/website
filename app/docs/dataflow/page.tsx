@@ -4,7 +4,7 @@ import { docsByCategory } from "@/lib/docs";
 
 export const metadata: Metadata = {
   title: "DataFlow documentation — Cohestra",
-  description: "Architecture, setup, operations, security, and roadmap docs for Cohestra DataFlow, sourced from the product repo.",
+  description: "Architecture, self-hosting, and connectors docs for Cohestra DataFlow, sourced from the product repo.",
   alternates: { canonical: "/docs/dataflow" },
 };
 
@@ -22,7 +22,7 @@ export default function DataflowDocsHome() {
         </Link>
         <nav aria-label="Documentation navigation">
           <Link href="/">Home</Link>
-          <a href="#getting-started">Getting Started</a>
+          <a href="#self-hosting">Self-hosting</a>
         </nav>
         <a className="header-github" href="https://github.com/Cohestra/cohestra-dataflow" target="_blank" rel="noreferrer">
           GitHub <Arrow />
@@ -43,7 +43,7 @@ export default function DataflowDocsHome() {
 
       <section className="docs-link-groups" aria-label="Documentation index">
         {groups.map((group) => (
-          <div className="docs-link-group" key={group.category} id={group.category === "Getting Started" ? "getting-started" : undefined}>
+          <div className="docs-link-group" key={group.category} id={group.category === "Self-hosting" ? "self-hosting" : undefined}>
             <h2>{group.category}</h2>
             <ul className="docs-link-list">
               {group.docs.map((doc) => (
