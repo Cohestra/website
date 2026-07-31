@@ -1,245 +1,408 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
-const Arrow = () => <span aria-hidden="true">↗</span>;
-
-const GithubMark = () => (
-  <span className="github-mark" aria-hidden="true">GH</span>
+const MedallionMark = ({ size = 38 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" role="img">
+    <rect x="8" y="11" width="8" height="27" rx="3" fill="#E08A1E" opacity=".55" />
+    <rect x="20" y="11" width="8" height="27" rx="3" fill="#6C5CE7" />
+    <rect x="32" y="11" width="8" height="27" rx="3" fill="#E08A1E" />
+  </svg>
 );
 
-const dataflowFrames = [
-  {
-    src: "/dataflow-ai-builder.png",
-    title: "Build with AI",
-    detail: "Describe the outcome. DataFlow drafts the pipeline on the real canvas.",
-    alt: "Actual DataFlow interface with the Build with AI pipeline assistant open",
-  },
-  {
-    src: "/dataflow-canvas.png",
-    title: "Compose visually",
-    detail: "Connect sources, transforms, and destinations as a versioned graph.",
-    alt: "Actual DataFlow visual pipeline editor showing an Amazon S3 transform pipeline",
-  },
-  {
-    src: "/dataflow-lifecycle.png",
-    title: "Promote with gates",
-    detail: "Move pipelines from draft to integration and production with evidence.",
-    alt: "Actual populated DataFlow lifecycle screen with draft and integration pipelines",
-  },
-  {
-    src: "/dataflow-all-runs.png",
-    title: "Inspect every run",
-    detail: "Search durable run history and see completed and failed executions.",
-    alt: "Actual populated DataFlow run history with completed and failed executions",
-  },
-  {
-    src: "/dataflow-monitoring.png",
-    title: "Monitor SLOs",
-    detail: "Track reliability, failures, latency, quality rejects, and SLO breaches.",
-    alt: "Actual populated DataFlow monitoring screen with run, success, failure, latency, SLO, and quality metrics",
-  },
-  {
-    src: "/dataflow-lineage.png",
-    title: "Trace lineage",
-    detail: "Follow the runtime graph across active pipelines and recent executions.",
-    alt: "Actual populated DataFlow runtime lineage graph and run table",
-  },
-  {
-    src: "/dataflow-connectors.png",
-    title: "Connect the estate",
-    detail: "Configure databases, CDC, object stores, streams, APIs, and lakehouse tables.",
-    alt: "Actual DataFlow connector catalog showing active PostgreSQL, MongoDB, and Amazon S3 services",
-  },
-  {
-    src: "/dataflow-analytics.png",
-    title: "Explore outcomes",
-    detail: "Open materialized datasets, inspect rows, and build operational dashboards.",
-    alt: "Actual populated DataFlow analytics dataset with one hundred materialized rows",
-  },
-  {
-    src: "/dataflow-billing.png",
-    title: "Understand usage",
-    detail: "Keep execution usage, purchased capacity, and add-ons visible.",
-    alt: "Actual populated DataFlow billing screen showing execution usage and capacity",
-  },
+const toolCallRows = [
+  { call: "read_schema", args: "postgres.orders", res: "4 columns detected" },
+  { call: "draft_transform", args: "dedupe + enrich", res: "Applied · 2 steps" },
+  { call: "draft_sink", args: "warehouse.orders_clean", res: "Schema matched" },
+  { call: "run", args: "env: dev", res: "Durable execution started (Temporal)" },
+  { call: "status", args: "run #1842", res: "Completed · 3.2s · every row accounted for" },
 ];
 
-export default function Home() {
-  const [filmPlaying, setFilmPlaying] = useState(true);
+function AiBuilderPanel() {
+  const [shown, setShown] = useState(0);
+
+  useEffect(() => {
+    let revealTimer: ReturnType<typeof setInterval>;
+    let resetTimer: ReturnType<typeof setTimeout>;
+
+    function playRound() {
+      let count = 0;
+      revealTimer = setInterval(() => {
+        count += 1;
+        setShown(count);
+        if (count >= toolCallRows.length) {
+          clearInterval(revealTimer);
+          resetTimer = setTimeout(() => {
+            setShown(0);
+            playRound();
+          }, 2200);
+        }
+      }, 620);
+    }
+    playRound();
+    return () => {
+      clearInterval(revealTimer);
+      clearTimeout(resetTimer);
+    };
+  }, []);
 
   return (
-    <main>
+    <div className="art-body">
+      {toolCallRows.slice(0, shown).map((row) => (
+        <div className="prow" key={row.call + row.args}>
+          <span className="ck">✓</span>
+          <div>
+            <div className="call">
+              {row.call} <span>{row.args}</span>
+            </div>
+            <div className="res">{row.res}</div>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+export default function Home() {
+  return (
+    <main id="top">
       <header className="site-header">
-        <a className="brand" href="#top" aria-label="Cohestra home">
-          <span className="brand-mark" aria-hidden="true" />
-          <span>COHESTRA</span>
+        <a className="brand" href="#top">
+          <MedallionMark size={38} />
+          COHESTRA
         </a>
         <nav aria-label="Main navigation">
-          <a href="#products">Products</a>
-          <a href="/docs">Docs</a>
-          <a href="#architecture">How it works</a>
-          <a href="#open-source">Open source</a>
+          <a href="#capabilities">Capabilities</a>
+          <a href="#lineage">Lineage</a>
+          <a href="#compare">Compare</a>
+          <a href="#pricing">Pricing</a>
         </nav>
-        <a className="header-github" href="https://github.com/Cohestra" target="_blank" rel="noreferrer">
-          <GithubMark /> Organization <Arrow />
-        </a>
+        <div className="navlinks">
+          <a className="btn outline" href="/docs">Docs</a>
+          <a className="btn solid" href="#pricing">Get started</a>
+        </div>
       </header>
 
-      <section className="hero" id="top">
-        <div className="hero-copy">
-          <div className="eyebrow"><span /> Open-source data infrastructure</div>
-          <h1>Open data systems.<br /><em>Built to move.</em></h1>
-          <p>
-            Cohestra builds two independent products for the full data journey—from
-            visual, durable pipelines to safe Flink operations on any Kubernetes cluster.
-          </p>
-          <div className="hero-actions">
-            <a className="button primary" href="#products">Explore the products <span aria-hidden="true">↓</span></a>
-            <a className="button ghost" href="https://github.com/Cohestra" target="_blank" rel="noreferrer">
-              <GithubMark /> View on GitHub
-            </a>
-          </div>
-          <div className="open-core-note">
-            <span className="pulse-dot" /> Apache-2.0 open source · built in public
-          </div>
-        </div>
-
-        <div className={`dataflow-film ${filmPlaying ? "" : "paused"}`} aria-label="Animated product film made from the actual Cohestra DataFlow interface">
-          <div className="reel-topbar">
-            <span><i className="live-dot" /> DATAFLOW / PRODUCT FILM</span>
-            <span>ACTUAL PRODUCT INTERFACE · POPULATED DATA</span>
-            <span className="reel-control">
-              01:12
-              <button type="button" onClick={() => setFilmPlaying((playing) => !playing)} aria-label={filmPlaying ? "Pause DataFlow film" : "Play DataFlow film"}>
-                {filmPlaying ? "Ⅱ" : "▶"}
-              </button>
-            </span>
-          </div>
-          <div className="dataflow-film-stage">
-            {dataflowFrames.map((frame, index) => (
-              <figure className={`dataflow-frame frame-${index + 1}`} key={frame.src}>
-                {/* These are intentionally unoptimized evidence captures; image rewriting would soften UI text. */}
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={frame.src} alt={frame.alt} />
-                <figcaption>
-                  <span>{String(index + 1).padStart(2, "0")} / {String(dataflowFrames.length).padStart(2, "0")}</span>
-                  <div><strong>{frame.title}</strong><small>{frame.detail}</small></div>
-                </figcaption>
-              </figure>
-            ))}
-          </div>
-          <div className="film-feature-rail" aria-label="DataFlow features in the film">
-            <span>AI BUILDER</span><span>CANVAS</span><span>LIFECYCLE</span><span>RUNS</span>
-            <span>MONITORING + SLO</span><span>LINEAGE</span><span>CONNECTORS</span><span>ANALYTICS</span><span>BILLING</span>
-          </div>
-          <div className="reel-progress"><span /></div>
-        </div>
-      </section>
-
-      <section className="control-feature" id="control-plane">
-        <div className="control-feature-copy">
-          <span className="section-kicker">PRODUCT 02 · INDEPENDENT</span>
-          <h2>Cohestra<br />Control Plane</h2>
-          <p>Open-source deployment management for Apache Flink on any Kubernetes cluster. Install it, operate it, and extend it without adopting DataFlow.</p>
-          <div className="control-links">
-            <a className="button primary" href="/docs/control-plane">Control Plane docs <Arrow /></a>
-            <a className="button ghost" href="https://github.com/Cohestra/cohestra-control-plane" target="_blank" rel="noreferrer"><GithubMark /> GitHub</a>
-          </div>
-        </div>
-        <div className="control-console" aria-label="Cohestra Control Plane deployment console preview">
-          <div className="console-topline"><span>COHESTRA CONTROL PLANE</span><span><i /> CLUSTER HEALTHY</span></div>
-          <div className="console-heading"><div><small>DEPLOYMENT</small><strong>prod / streaming / orders</strong></div><span className="running-pill"><i /> Running</span></div>
-          <div className="console-metrics">
-            <div><small>PARALLELISM</small><b>32</b><span>target 32</span></div>
-            <div><small>CHECKPOINT</small><b>12s</b><span>stable</span></div>
-            <div><small>RESTARTS</small><b>0</b><span>24 hours</span></div>
-          </div>
-          <div className="console-rollout">
-            <div><span /><i /><i /><i /><i /></div>
-            <ol><li>Savepoint</li><li>Deploy</li><li>Health gate</li><li>Live</li></ol>
-          </div>
-          <div className="console-log"><span>14:32:08</span><b>Rollout complete</b><em>version orders@sha256:9f42</em></div>
-        </div>
-      </section>
-
-      <section className="products" id="products">
-        <div className="section-intro">
-          <span className="section-kicker">TWO PRODUCTS · ONE ORGANIZATION</span>
-          <h2>Two focused products.<br />Each stands on its own.</h2>
-          <p>
-            DataFlow is a visual data pipeline platform. Control Plane manages Apache Flink deployments.
-            They solve different problems and have separate documentation, releases, and repositories.
-          </p>
-        </div>
-
-        <div className="product-grid">
-          <article className="product-card dataflow-card">
-            <div className="card-number">01</div>
-            <div className="card-title-row"><span className="product-glyph flow-glyph" aria-hidden="true">DF</span><h3>Cohestra DataFlow</h3></div>
-            <p className="card-lede">A visual, durable data pipeline platform powered by Go and Temporal.</p>
-            <ul>
-              <li><span /> Visual DAG builder with versioned pipelines</li>
-              <li><span /> Connectors, data contracts, lineage, and quality</li>
-              <li><span /> Retries, backfills, schedules, and lifecycle promotion</li>
-            </ul>
-            <div className="relationship-note"><i /> Independent product · Apache-2.0 open core</div>
-            <div className="card-actions">
-              <a href="/docs/dataflow">Read the docs <Arrow /></a>
-              <a href="https://github.com/Cohestra/cohestra-dataflow" target="_blank" rel="noreferrer"><GithubMark /> GitHub</a>
+      <section className="hero">
+        <div className="wrap hero-grid">
+          <div>
+            <p className="eyebrow">Open-core data infrastructure</p>
+            <h1 style={{ marginTop: 16 }}>Data doesn&apos;t just move here. It drives everything.</h1>
+            <p className="lede">
+              Cohestra&apos;s first product, DataFlow, is a visual, durable data pipeline platform powered by Go and
+              Temporal. Build on a real canvas, ship with AI-assisted authoring, and trust every run to finish — even
+              the ones that crash halfway.
+            </p>
+            <div className="cta-row">
+              <a className="btn solid" href="#pricing">Get started →</a>
+              <a className="btn outline" href="https://github.com/Cohestra/cohestra-dataflow" target="_blank" rel="noreferrer">
+                View on GitHub
+              </a>
             </div>
-          </article>
-
-          <article className="product-card control-card">
-            <div className="card-number">02</div>
-            <div className="card-title-row"><span className="product-glyph control-glyph" aria-hidden="true">CP</span><h3>Cohestra Control Plane</h3></div>
-            <p className="card-lede">Open-source deployment management for Apache Flink on any Kubernetes cluster.</p>
-            <ul>
-              <li><span /> Savepoint-gated rollouts and automatic rollback</li>
-              <li><span /> Custom autoscaling with Python, Go, and Java SDKs</li>
-              <li><span /> Durable history, guardrails, and incident freeze</li>
-            </ul>
-            <div className="relationship-note"><i /> Independent product · Apache-2.0 licensed</div>
-            <div className="card-actions">
-              <a href="/docs/control-plane">Read the docs <Arrow /></a>
-              <a href="https://github.com/Cohestra/cohestra-control-plane" target="_blank" rel="noreferrer"><GithubMark /> GitHub</a>
+            <div className="chiprow">
+              <span className="chip">Go + Temporal</span>
+              <span className="chip">Visual canvas</span>
+              <span className="chip">AI-assisted authoring</span>
+              <span className="chip">Open core</span>
             </div>
-          </article>
+          </div>
+
+          <div className="shot hero-shot">
+            <div className="shot-bar">
+              <span>
+                AI BUILDER · <b>customer-orders</b> · draft
+              </span>
+              <span className="live"><i /> concept preview</span>
+            </div>
+            <AiBuilderPanel />
+            <div className="ai-arrow">↓ becomes a canvas pipeline</div>
+            <div className="ai-result">
+              <div className="canvas-row">
+                <div className="cv-node"><b>Postgres</b><span>source · orders</span></div>
+                <div className="cv-edge" />
+                <div className="cv-node v"><b>Dedupe</b><span>transform</span></div>
+                <div className="cv-edge" />
+                <div className="cv-node v"><b>Enrich</b><span>customer lookup</span></div>
+                <div className="cv-edge" />
+                <div className="cv-node g"><b>Snowflake</b><span>sink · warehouse</span></div>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="architecture" id="architecture">
-        <div className="architecture-copy">
-          <span className="section-kicker">SEPARATE BY DESIGN</span>
-          <h2>Different jobs. Clear boundaries.</h2>
-          <p>Choose the product that matches the system you need to build. Neither product requires the other.</p>
+      <section id="capabilities">
+        <div className="wrap">
+          <p className="eyebrow">Capabilities</p>
+          <h2 style={{ marginTop: 16 }}>Built for the whole journey.</h2>
+          <p className="lede">Every run is durable by default and every stop is visible — build it once on the canvas, trust it to finish.</p>
+          <div className="cards2">
+            <div className="card">
+              <h3>For building the pipeline</h3>
+              <ul>
+                <li><span className="ck2">✓</span><span>Visual canvas <b>instead of a wall of YAML</b> — drag, connect, ship.</span></li>
+                <li><span className="ck2">✓</span><span>AI-assisted authoring <b>drafts the pipeline</b>; you approve the steps.</span></li>
+                <li><span className="ck2">✓</span><span>Open core — <b>self-host or run managed</b>.</span></li>
+              </ul>
+            </div>
+            <div className="card">
+              <h3>For running it</h3>
+              <ul>
+                <li><span className="ck2">✓</span><span>Durable execution on <b>Go + Temporal</b> — a crash mid-run resumes, it doesn&apos;t restart.</span></li>
+                <li><span className="ck2">✓</span><span>Every step is <b>inspectable</b> — see exactly where a run is and what it did.</span></li>
+                <li><span className="ck2">✓</span><span>Connectors for databases, CDC, object stores, streams, and lakehouse tables.</span></li>
+              </ul>
+            </div>
+          </div>
         </div>
-        <ol className="system-steps">
-          <li><span>DF</span><div><b>Compose pipelines</b><small>Visual DAGs and connectors</small></div></li>
-          <li><span>DF</span><div><b>Run durably</b><small>Versions, retries, and backfills</small></div></li>
-          <li><span>CP</span><div><b>Deploy Flink</b><small>Savepoint-gated rollouts</small></div></li>
-          <li><span>CP</span><div><b>Operate safely</b><small>Autoscaling and rollback</small></div></li>
-        </ol>
       </section>
 
-      <section className="open-source" id="open-source">
-        <div>
-          <span className="section-kicker">OPEN BY DEFAULT</span>
-          <h2>Infrastructure you can inspect, extend, and own.</h2>
+      <section className="spotlight" id="canvas">
+        <div className="wrap">
+          <div className="spotlight-copy">
+            <span className="kicker">VISUAL CANVAS</span>
+            <h2>Compose pipelines, not YAML files.</h2>
+            <p className="lede">Drag sources, transforms, and destinations onto a real canvas. Every node is inspectable, every edge is a versioned connection.</p>
+            <ul>
+              <li>Stripe, Postgres CDC, and warehouse sinks as first-class nodes</li>
+              <li>Draft → loaded versioning, visible right in the toolbar</li>
+              <li>Minimap and zoom for pipelines with dozens of steps</li>
+            </ul>
+          </div>
+          <div className="shot">
+            <div className="art-top">
+              <span>CANVAS · <b>payments-to-warehouse</b></span>
+              <span className="live"><i /> concept preview</span>
+            </div>
+            <div className="art-body">
+              <div className="canvas-row">
+                <div className="cv-node"><b>Stripe</b><span>source · payments</span></div>
+                <div className="cv-edge" />
+                <div className="cv-node v"><b>Filter</b><span>exclude refunds</span></div>
+                <div className="cv-edge" />
+                <div className="cv-node v"><b>Enrich</b><span>customer lookup</span></div>
+                <div className="cv-edge" />
+                <div className="cv-node g"><b>BigQuery</b><span>sink · warehouse</span></div>
+              </div>
+            </div>
+          </div>
         </div>
-        <div className="open-source-copy">
-          <p>Both Cohestra products are developed in public with transparent architecture, roadmaps, and contribution paths.</p>
-          <a className="button light" href="https://github.com/Cohestra" target="_blank" rel="noreferrer">Visit Cohestra on GitHub <Arrow /></a>
+      </section>
+
+      <section className="spotlight alt" id="lineage">
+        <div className="wrap">
+          <div className="shot">
+            <div className="art-top">
+              <span>RUNTIME LINEAGE · <b>last 7 days</b></span>
+              <span className="live"><i /> concept preview</span>
+            </div>
+            <div className="art-body">
+              <div className="medallion-row">
+                <span className="med-tag bronze">BRONZE · raw</span>
+                <span className="med-tag silver">SILVER · cleaned</span>
+                <span className="med-tag gold">GOLD · curated</span>
+              </div>
+              <div className="lineage-nodes">
+                <div className="ln">postgres.orders</div>
+                <div className="ln-edge" />
+                <div className="ln hot">dedupe</div>
+                <div className="ln-edge" />
+                <div className="ln hot">enrich</div>
+                <div className="ln-edge" />
+                <div className="ln">warehouse.clean</div>
+              </div>
+              <div className="lineage-meta">
+                <span><b>4</b> nodes</span>
+                <span><b>3</b> edges</span>
+                <span><b>212ms</b> last hop</span>
+              </div>
+              <div className="slo-row">
+                <span className="slo-chip">✓ SLA · freshness under 15m</span>
+                <span className="slo-chip">✓ SLO · 99.5% success, 30d</span>
+              </div>
+            </div>
+          </div>
+          <div className="spotlight-copy">
+            <span className="kicker">RUNTIME LINEAGE</span>
+            <h2>Trace lineage across every active run.</h2>
+            <p className="lede">Follow the runtime graph from source to sink — bronze, silver, and gold — with SLA and SLO tracked at every hop, not just at the end.</p>
+            <ul>
+              <li>Medallion layers tagged right on the lineage graph</li>
+              <li>SLA (freshness) and SLO (success rate) tracked per pipeline</li>
+              <li>Every row carries its execution, run, and trace ID</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="spotlight" id="monitoring">
+        <div className="wrap">
+          <div className="spotlight-copy">
+            <span className="kicker">MONITORING &amp; SLOs</span>
+            <h2>Know it&apos;s broken before a person tells you.</h2>
+            <p className="lede">Runs, success rate, failures, average duration, SLO breaches, and quality rejects — tracked per workspace, not buried in a log tail.</p>
+            <ul>
+              <li>Execution activity feed with the exact node and error</li>
+              <li>Data quality issues flagged next to the run that caused them</li>
+              <li>Same durable execution data, just surfaced instead of hidden</li>
+            </ul>
+          </div>
+          <div className="shot">
+            <div className="art-top">
+              <span>MONITORING · <b>7 days</b></span>
+              <span className="live"><i /> concept preview</span>
+            </div>
+            <div className="art-body">
+              <div className="mon-grid">
+                <div className="mon-tile ok"><small>SUCCESS RATE</small><b>99.6%</b></div>
+                <div className="mon-tile warn"><small>P99 LATENCY</small><b>340ms</b></div>
+                <div className="mon-tile ok"><small>SLO BREACHES</small><b>0</b></div>
+              </div>
+              <div className="mon-spark">
+                {Array.from({ length: 12 }).map((_, i) => (
+                  <i key={i} style={{ animationDelay: `${i * 0.15}s` }} />
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="spotlight alt" id="gates">
+        <div className="wrap">
+          <div className="shot">
+            <div className="art-top">
+              <span>LIFECYCLE · <b>promotion gates</b></span>
+              <span className="live"><i /> concept preview</span>
+            </div>
+            <div className="art-body">
+              <div className="gates-track">
+                <div className="gate-stop done"><b>✓</b>Draft</div>
+                <div className="gate-link done" />
+                <div className="gate-stop active"><b>2</b>Integration</div>
+                <div className="gate-link" />
+                <div className="gate-stop"><b>3</b>Production</div>
+              </div>
+            </div>
+          </div>
+          <div className="spotlight-copy">
+            <span className="kicker">LIFECYCLE &amp; PROMOTION GATES</span>
+            <h2>Nothing reaches production without proof.</h2>
+            <p className="lede">Pipelines move draft → integration → production, and each promotion is gated on evidence, not a person&apos;s word.</p>
+            <ul>
+              <li>A gate only opens once a run has actually passed at that stage</li>
+              <li>Promotion history is versioned — you can see what shipped and when</li>
+              <li>Rollback restores a prior version, not a guess</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section className="band-dark">
+        <div className="wrap">
+          <span className="kicker">PROOF, NOT PROMISES</span>
+          <h2 style={{ marginTop: 16 }}>Every run leaves a receipt.</h2>
+          <p className="lede">Nine product surfaces, one durable core. This isn&apos;t a mockup of what DataFlow will do — it&apos;s what&apos;s already shipped.</p>
+          <div className="stats">
+            <div className="stat"><b>9</b><span>Shipped product surfaces</span></div>
+            <div className="stat"><b>Go</b><span>+ Temporal durable runtime</span></div>
+            <div className="stat"><b>5M</b><span>Runs/mo at the top tier</span></div>
+            <div className="stat"><b>AGPL-3.0</b><span>Open core, self-hostable</span></div>
+          </div>
+        </div>
+      </section>
+
+      <section id="compare">
+        <div className="wrap">
+          <span className="kicker">HOW IT COMPARES</span>
+          <h2 style={{ marginTop: 16 }}>Not every pipeline tool solves the same problem.</h2>
+          <p className="lede">Fivetran and Hevo are managed connector catalogs. Databricks is a full lakehouse compute platform. DataFlow is the visual, durable, AI-assisted layer in between — and the only one of the four you can self-host.</p>
+          <div className="tblwrap">
+            <table>
+              <thead>
+                <tr><th>Feature</th><th>Fivetran</th><th>Hevo</th><th>Databricks</th><th className="us">DataFlow</th></tr>
+              </thead>
+              <tbody>
+                <tr><td className="feat">Visual pipeline canvas</td><td className="no">No</td><td className="part">Partial</td><td className="part">Partial</td><td className="yes us">Yes</td></tr>
+                <tr><td className="feat">AI-drafted pipelines</td><td className="no">No</td><td className="no">No</td><td className="part">Partial</td><td className="yes us">Yes</td></tr>
+                <tr><td className="feat">Self-hostable (open source)</td><td className="no">No</td><td className="no">No</td><td className="no">No</td><td className="yes us">Yes</td></tr>
+                <tr><td className="feat">Runtime lineage graph</td><td className="part">Partial</td><td className="part">Partial</td><td className="yes">Yes</td><td className="yes us">Yes</td></tr>
+                <tr><td className="feat">Draft → prod promotion gates</td><td className="no">No</td><td className="no">No</td><td className="part">Partial</td><td className="yes us">Yes</td></tr>
+                <tr><td className="feat">Pricing basis</td><td className="no">Per-row credits</td><td className="no">Event volume</td><td className="no">Compute (DBU)</td><td className="yes us">Per workflow run</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <section id="pricing">
+        <div className="wrap">
+          <span className="kicker">PRICING</span>
+          <h2 style={{ marginTop: 16 }}>Priced by what actually runs.</h2>
+          <p className="lede">Every plan is DataFlow&apos;s durable execution, AI-assisted authoring, and the full canvas. The only thing that scales is how many runs a month you need.</p>
+
+          <div className="pricing-grid">
+            <div className="price-card">
+              <h3>Free</h3>
+              <div className="amount">$0<span>/mo</span></div>
+              <div className="runs">500 workflow runs / mo</div>
+              <ul><li>Visual canvas</li><li>Community support</li><li>1 environment</li></ul>
+              <a className="btn outline" href="#">Start free</a>
+            </div>
+            <div className="price-card">
+              <h3>Starter</h3>
+              <div className="amount">$10<span>/mo</span></div>
+              <div className="runs">10,000 workflow runs / mo</div>
+              <ul><li>Everything in Free</li><li>Email support</li><li>Dev + prod environments</li></ul>
+              <a className="btn outline" href="#">Start building</a>
+            </div>
+            <div className="price-card pop">
+              <span className="pop-badge">MOST POPULAR</span>
+              <h3>Growth</h3>
+              <div className="amount">$20<span>/mo</span></div>
+              <div className="runs">50,000 workflow runs / mo</div>
+              <ul><li>Everything in Starter</li><li>Lineage + monitoring</li><li>30-day run history</li></ul>
+              <a className="btn solid" href="#" style={{ background: "#fff", color: "var(--violet-deep)" }}>Get started</a>
+            </div>
+            <div className="price-card">
+              <h3>Scale</h3>
+              <div className="amount">$200<span>/mo</span></div>
+              <div className="runs">5,000,000 workflow runs / mo</div>
+              <ul><li>Everything in Growth</li><li>Dedicated capacity</li><li>Priority support + SLA</li></ul>
+              <a className="btn outline" href="#">Talk to us</a>
+            </div>
+          </div>
+
+          <div className="selfhost-row">
+            <div><b>Self-host, free forever.</b><br /><small>AGPL-3.0 · run it on your own infrastructure, no run limits.</small></div>
+            <a className="btn outline" href="https://github.com/Cohestra/cohestra-dataflow" target="_blank" rel="noreferrer">View on GitHub ↗</a>
+          </div>
+        </div>
+      </section>
+
+      <section className="closer">
+        <div className="wrap">
+          <div><span className="kicker">OPEN BY DEFAULT</span><h2 style={{ marginTop: 16 }}>Infrastructure you can inspect, extend, and own.</h2></div>
+          <div className="closer-copy">
+            <p>DataFlow is developed in public with transparent architecture, a public roadmap, and a real contribution path.</p>
+            <a className="btn solid" href="https://github.com/Cohestra/cohestra-dataflow" target="_blank" rel="noreferrer">Visit the repo ↗</a>
+          </div>
         </div>
       </section>
 
       <footer>
-        <a className="brand" href="#top" aria-label="Back to top">
-          <span className="brand-mark" aria-hidden="true" /><span>COHESTRA</span>
-        </a>
-        <p>Open-source data infrastructure for systems that move.</p>
-        <div><a href="/docs/dataflow">DataFlow docs</a><a href="/docs/control-plane">Control Plane docs</a><a href="https://github.com/Cohestra" target="_blank" rel="noreferrer">GitHub</a></div>
-        <small>© 2026 Cohestra Contributors · Apache-2.0 Licensed</small>
+        <div className="wrap">
+          <a className="fbrand" href="#top">
+            <MedallionMark size={28} />
+            COHESTRA
+          </a>
+          <nav>
+            <a href="/docs">Docs</a>
+            <a href="#pricing">Pricing</a>
+            <a href="https://github.com/Cohestra/cohestra-dataflow" target="_blank" rel="noreferrer">GitHub</a>
+          </nav>
+          <small>© 2026 Cohestra Contributors · AGPL-3.0</small>
+        </div>
       </footer>
     </main>
   );

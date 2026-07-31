@@ -1,20 +1,21 @@
 # cohestra.dev
 
-The organization website for [Cohestra](https://github.com/Cohestra), bringing
-two independent products into one home:
+The organization website for [Cohestra](https://github.com/Cohestra). Cohestra's
+one MVP product is **DataFlow** — a visual, durable data pipeline platform with
+AI-assisted authoring, powered by Go and Temporal.
 
-- **Cohestra DataFlow** — visual, durable data pipelines with AI-assisted authoring.
-- **Cohestra Control Plane** — open-source Apache Flink deployment management for Kubernetes.
-
-The site includes an animated DataFlow product film made from the real product
-interface and integrated documentation sourced from each product repository.
+Cohestra Control Plane (open-source Apache Flink deployment management) lives in
+the same GitHub org but is developed and documented independently; it isn't
+featured on this site.
 
 ## Routes
 
-- `/` — organization homepage
+- `/` — DataFlow marketing homepage
 - `/docs` — documentation hub
-- `/docs/dataflow` — DataFlow documentation
-- `/docs/control-plane` — Control Plane documentation
+- `/docs/dataflow` — DataFlow documentation index
+- `/docs/dataflow/[slug]` — individual doc pages, rendered from the docs kept
+  in `content/dataflow-docs/`, sourced from
+  [cohestra-dataflow/docs](https://github.com/Cohestra/cohestra-dataflow/tree/main/docs)
 
 ## Development
 
@@ -28,6 +29,5 @@ npm test
 ```
 
 The site is built with Next.js-compatible Vinext and deployed through OpenAI
-Sites. Product documentation remains maintained with the source in
-[cohestra-dataflow](https://github.com/Cohestra/cohestra-dataflow/tree/main/docs)
-and [cohestra-control-plane](https://github.com/Cohestra/cohestra-control-plane/tree/main/docs-site/docs).
+Sites. Doc content is vendored into `content/dataflow-docs/` and rendered with
+`marked`; refresh those files when the source docs in cohestra-dataflow change.

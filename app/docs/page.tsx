@@ -1,15 +1,18 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { docsByCategory } from "@/lib/docs";
 
 export const metadata: Metadata = {
   title: "Documentation — Cohestra",
-  description: "Documentation for Cohestra DataFlow and Cohestra Control Plane.",
+  description: "Documentation for Cohestra DataFlow.",
   alternates: { canonical: "/docs" },
 };
 
 const Arrow = () => <span aria-hidden="true">↗</span>;
 
 export default function DocsHome() {
+  const groups = docsByCategory();
+
   return (
     <main className="docs-shell">
       <header className="docs-header">
@@ -19,51 +22,45 @@ export default function DocsHome() {
         </Link>
         <nav aria-label="Documentation navigation">
           <Link href="/">Home</Link>
-          <a href="/docs/dataflow">DataFlow</a>
-          <a href="/docs/control-plane">Control Plane</a>
+          <Link href="/docs/dataflow">DataFlow docs</Link>
         </nav>
         <a className="header-github" href="https://github.com/Cohestra" target="_blank" rel="noreferrer">GitHub <Arrow /></a>
       </header>
 
       <section className="docs-hero">
         <span className="section-kicker">COHESTRA DOCUMENTATION</span>
-        <h1>Two products.<br /><em>Two clear paths.</em></h1>
-        <p>Choose the product you are working with. These guides are integrated from the documentation maintained with each product&apos;s source code.</p>
+        <h1>Choose your path<br /><em>into DataFlow.</em></h1>
+        <p>Cohestra&apos;s one MVP product is DataFlow. Pick where you want to start — these guides render straight from the docs maintained in the product repo.</p>
       </section>
 
-      <section className="docs-product-grid" aria-label="Product documentation">
-        <article className="docs-product dataflow-docs-card">
-          <span className="docs-product-number">01 / DATA PIPELINES</span>
-          <h2>DataFlow</h2>
-          <p>Build, version, run, monitor, and govern durable data pipelines with a visual canvas and an AI-assisted authoring workflow.</p>
-          <ul>
-            <li>AI pipeline builder and Mermaid round-trip</li>
-            <li>Architecture and local setup</li>
-            <li>Connectors, lineage, monitoring, analytics, and billing</li>
-          </ul>
-          <div className="docs-actions">
-            <a className="button primary" href="/docs/dataflow">Open DataFlow docs <Arrow /></a>
-            <a className="button ghost" href="https://github.com/Cohestra/cohestra-dataflow/tree/main/docs" target="_blank" rel="noreferrer">Source docs <Arrow /></a>
+      <section className="docs-link-groups" aria-label="Documentation index">
+        {groups.map((group) => (
+          <div className="docs-link-group" key={group.category}>
+            <h2>{group.category}</h2>
+            <ul className="docs-link-list">
+              {group.docs.slice(0, 3).map((doc) => (
+                <li key={doc.slug}>
+                  <a href={`/docs/dataflow/${doc.slug}`}>
+                    <b>{doc.title}</b>
+                    <span>{doc.description}</span>
+                    <Arrow />
+                  </a>
+                </li>
+              ))}
+            </ul>
           </div>
-        </article>
-
-        <article className="docs-product control-docs-card">
-          <span className="docs-product-number">02 / FLINK OPERATIONS</span>
-          <h2>Control Plane</h2>
-          <p>Deploy and operate stateful Apache Flink workloads on Kubernetes with controlled rollouts, durable history, and custom autoscaling.</p>
-          <ul>
-            <li>Install and deploy your first Flink job</li>
-            <li>Python, Go, and Java SDKs</li>
-            <li>Autoscaling, MCP server, and API reference</li>
-          </ul>
-          <div className="docs-actions">
-            <a className="button primary" href="/docs/control-plane">Open Control Plane docs <Arrow /></a>
-            <a className="button ghost" href="https://github.com/Cohestra/cohestra-control-plane/tree/main/docs-site/docs" target="_blank" rel="noreferrer">Source docs <Arrow /></a>
-          </div>
-        </article>
+        ))}
       </section>
 
-      <footer className="docs-footer"><span>cohestra.dev</span><span>Documentation maintained with the source</span><a href="https://github.com/Cohestra" target="_blank" rel="noreferrer">Cohestra on GitHub <Arrow /></a></footer>
+      <div style={{ padding: "0 0 60px" }}>
+        <Link className="button primary" href="/docs/dataflow">See the full DataFlow docs index <Arrow /></Link>
+      </div>
+
+      <footer className="docs-footer">
+        <span>cohestra.dev</span>
+        <span>Documentation maintained with the source</span>
+        <a href="https://github.com/Cohestra" target="_blank" rel="noreferrer">Cohestra on GitHub <Arrow /></a>
+      </footer>
     </main>
   );
 }
