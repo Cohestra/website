@@ -17,7 +17,7 @@ export default function DataflowDocsHome() {
     <main className="docs-shell">
       <header className="docs-header">
         <Link className="brand" href="/" aria-label="Cohestra home">
-          <span className="brand-mark" aria-hidden="true" />
+          <img className="brand-mark" src="/favicon.svg" alt="" />
           <span>COHESTRA</span>
         </Link>
         <nav aria-label="Documentation navigation">
@@ -31,13 +31,13 @@ export default function DataflowDocsHome() {
 
       <section className="docs-hero">
         <span className="section-kicker">DATAFLOW DOCUMENTATION</span>
-        <h1>Everything documented,<br /><em>sourced from the repo.</em></h1>
+        <h1>Build, connect, and deploy<br /><em>without editing the product.</em></h1>
         <p>
-          These pages render straight from{" "}
+          User-facing guides maintained alongside{" "}
           <a href="https://github.com/Cohestra/cohestra-dataflow/tree/main/docs" target="_blank" rel="noreferrer">
             cohestra-dataflow/docs
           </a>{" "}
-          — no separate copy to fall out of sync.
+          — architecture, connectors, and self-hosting without internal deployment details.
         </p>
       </section>
 

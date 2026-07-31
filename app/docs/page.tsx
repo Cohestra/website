@@ -17,7 +17,7 @@ export default function DocsHome() {
     <main className="docs-shell">
       <header className="docs-header">
         <Link className="brand" href="/" aria-label="Cohestra home">
-          <span className="brand-mark" aria-hidden="true" />
+          <img className="brand-mark" src="/favicon.svg" alt="" />
           <span>COHESTRA</span>
         </Link>
         <nav aria-label="Documentation navigation">

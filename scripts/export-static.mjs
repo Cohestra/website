@@ -14,7 +14,6 @@ const routes = [
   "/docs/dataflow",
   "/docs/dataflow/architecture",
   "/docs/dataflow/setup",
-  "/docs/dataflow/deployment-gcp",
   "/docs/dataflow/connectors",
 ];
 

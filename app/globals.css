@@ -28,7 +28,8 @@ section { padding: 88px 0; }
 .site-header { position: sticky; top: 0; z-index: 30; background: rgba(245,245,247,.86); backdrop-filter: blur(8px); border-bottom: 1px solid var(--hair); }
 .site-header .wrap, .docs-header { height: 70px; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
 .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: .01em; font-size: 15px; }
-.brand-mark { width: 38px; height: 38px; display: block; background: url("/favicon.svg") center / contain no-repeat; }
+.brand-mark { width: 38px; height: 38px; display: block; object-fit: contain; }
+.brand-mark-small { width: 28px; height: 28px; }
 nav { display: flex; gap: 28px; color: var(--muted); font-size: 13.5px; }
 nav a:hover { color: var(--ink); }
 .navlinks { display: flex; align-items: center; gap: 10px; }
@@ -272,6 +273,26 @@ footer small { font-family: var(--font-geist-mono), monospace; font-size: 10px; 
 .docs-body th { background: #fafbfd; font-weight: 600; }
 .docs-body blockquote { margin: 20px 0; padding: 4px 18px; border-left: 3px solid var(--violet); color: var(--muted); }
 .docs-body hr { border: none; border-top: 1px solid var(--hair); margin: 32px 0; }
+
+.architecture-visual { margin: 24px 0 34px; padding: 22px; border: 1px solid var(--hair); border-radius: 12px; background: #fafafb; box-shadow: 0 18px 38px -30px rgba(22,24,29,.4); }
+.architecture-tier { padding: 14px; border: 1px solid var(--hair); border-radius: 9px; background: var(--card); }
+.architecture-tier > b { display: block; margin-bottom: 10px; color: var(--muted); font: 9px var(--font-geist-mono), monospace; letter-spacing: .12em; text-transform: uppercase; }
+.architecture-flow, .architecture-grid { display: flex; align-items: stretch; gap: 8px; }
+.architecture-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+.architecture-node { flex: 1; min-width: 0; padding: 12px 10px; border: 1px solid var(--hair); border-radius: 7px; background: #fff; text-align: center; }
+.architecture-node strong, .architecture-node small { display: block; }
+.architecture-node strong { color: var(--ink); font-size: 12px; }
+.architecture-node small { margin-top: 4px; color: var(--muted); font: 9.5px/1.4 var(--font-geist-mono), monospace; }
+.architecture-node.accent { border-color: rgba(108,92,231,.42); background: var(--violet-tint); }
+.architecture-node.source { border-top: 3px solid var(--amber); }
+.architecture-node.sink { border-top: 3px solid var(--green); }
+.architecture-arrow, .architecture-down { display: grid; place-items: center; color: var(--violet-deep); font: 11px var(--font-geist-mono), monospace; }
+.architecture-down { min-height: 32px; }
+@media (max-width: 700px) {
+  .architecture-flow { flex-direction: column; }
+  .architecture-flow .architecture-arrow { transform: rotate(90deg); min-height: 20px; }
+  .architecture-grid { grid-template-columns: 1fr 1fr; }
+}
 
 .docs-next { display: grid; grid-template-columns: 90px 1fr; gap: 20px; align-items: center; margin-top: 48px; padding-top: 28px; border-top: 1px solid var(--hair); }
 .docs-next > span { color: var(--muted); font: 9px var(--font-geist-mono), monospace; letter-spacing: .1em; }

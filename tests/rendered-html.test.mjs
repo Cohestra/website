@@ -16,11 +16,12 @@ async function render(pathname) {
 }
 
 for (const [pathname, expected] of [
-  ["/", /Open data systems/],
-  ["/docs", /Two products/],
-  ["/docs/dataflow", /Cohestra DataFlow/],
-  ["/docs/control-plane", /Cohestra Control Plane/],
-  ["/docs/getting-started", /Install the control plane/],
+  ["/", /Data doesn&#x27;t just move here/],
+  ["/docs", /Choose your path/],
+  ["/docs/dataflow", /Build, connect, and deploy/],
+  ["/docs/dataflow/architecture", /architecture-visual/],
+  ["/docs/dataflow/setup", /Docker Compose/],
+  ["/docs/dataflow/connectors", /13 sources and 12 sinks/],
 ]) {
   test(`renders ${pathname}`, async () => {
     const response = await render(pathname);
@@ -30,18 +31,22 @@ for (const [pathname, expected] of [
   });
 }
 
-test("homepage keeps each product on its own documentation route", async () => {
+test("get-started actions open the DataFlow app", async () => {
   const response = await render("/");
   const html = await response.text();
-  assert.match(html, /href="\/docs\/dataflow"/);
-  assert.match(html, /href="\/docs\/control-plane"/);
-  assert.doesNotMatch(html, /href="https:\/\/cohestra\.dev\/docs"/);
+  assert.match(html, /href="https:\/\/dataflow\.cohestra\.dev"/);
+  assert.doesNotMatch(html, /href="#pricing">Get started/);
 });
 
-test("homepage uses the Cohestra mark for its icon and visible brand", async () => {
-  const response = await render("/");
-  const html = await response.text();
-  assert.match(html, /<link rel="icon" href="https:\/\/cohestra\.dev\/favicon\.svg"/);
-  assert.match(html, /<meta name="theme-color" content="#07101f"/);
-  assert.equal((html.match(/class="brand-mark" aria-hidden="true"/g) ?? []).length, 2);
+test("every website header and footer uses the current Cohestra mark", async () => {
+  for (const pathname of ["/", "/docs", "/docs/dataflow", "/docs/dataflow/architecture"]) {
+    const response = await render(pathname);
+    const html = await response.text();
+    assert.match(html, /class="brand-mark[^\"]*" src="\/favicon\.svg"/);
+  }
+});
+
+test("internal GCP runbook is not published", async () => {
+  const response = await render("/docs/dataflow/deployment-gcp");
+  assert.equal(response.status, 404);
 });

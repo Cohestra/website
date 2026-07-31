@@ -13,11 +13,13 @@ export const metadata: Metadata = {
     title: "Cohestra — Data doesn't just move here. It drives everything.",
     description: "A visual, durable data pipeline platform powered by Go and Temporal, with AI-assisted authoring and an open core.",
     type: "website",
+    images: [{ url: "/og.png", width: 1200, height: 630, alt: "Cohestra — Visual, durable data pipelines" }],
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: "Cohestra DataFlow",
     description: "A visual, durable data pipeline platform powered by Go and Temporal.",
+    images: ["/og.png"],
   },
   alternates: {
     canonical: "/",

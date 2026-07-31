@@ -2,14 +2,6 @@
 
 import { useEffect, useState } from "react";
 
-const MedallionMark = ({ size = 38 }: { size?: number }) => (
-  <svg width={size} height={size} viewBox="0 0 48 48" aria-hidden="true" role="img">
-    <rect x="8" y="11" width="8" height="27" rx="3" fill="#E08A1E" opacity=".55" />
-    <rect x="20" y="11" width="8" height="27" rx="3" fill="#6C5CE7" />
-    <rect x="32" y="11" width="8" height="27" rx="3" fill="#E08A1E" />
-  </svg>
-);
-
 const toolCallRows = [
   { call: "read_schema", args: "postgres.orders", res: "4 columns detected" },
   { call: "draft_transform", args: "dedupe + enrich", res: "Applied · 2 steps" },
@@ -69,7 +61,7 @@ export default function Home() {
       <header className="site-header">
         <div className="wrap">
           <a className="brand" href="#top">
-            <MedallionMark size={38} />
+            <img className="brand-mark" src="/favicon.svg" alt="" />
             COHESTRA
           </a>
           <nav aria-label="Main navigation">
@@ -80,7 +72,7 @@ export default function Home() {
           </nav>
           <div className="navlinks">
             <a className="btn outline" href="/docs">Docs</a>
-            <a className="btn solid" href="#pricing">Get started</a>
+            <a className="btn solid" href="https://dataflow.cohestra.dev">Get started</a>
           </div>
         </div>
       </header>
@@ -96,7 +88,7 @@ export default function Home() {
               the ones that crash halfway.
             </p>
             <div className="cta-row">
-              <a className="btn solid" href="#pricing">Get started →</a>
+              <a className="btn solid" href="https://dataflow.cohestra.dev">Get started →</a>
               <a className="btn outline" href="https://github.com/Cohestra/cohestra-dataflow" target="_blank" rel="noreferrer">
                 View on GitHub
               </a>
@@ -349,14 +341,14 @@ export default function Home() {
               <div className="amount">$0<span>/mo</span></div>
               <div className="runs">500 workflow runs / mo</div>
               <ul><li>Visual canvas</li><li>Community support</li><li>1 environment</li></ul>
-              <a className="btn outline" href="#">Start free</a>
+              <a className="btn outline" href="https://dataflow.cohestra.dev">Start free</a>
             </div>
             <div className="price-card">
               <h3>Starter</h3>
               <div className="amount">$10<span>/mo</span></div>
               <div className="runs">10,000 workflow runs / mo</div>
               <ul><li>Everything in Free</li><li>Email support</li><li>Dev + prod environments</li></ul>
-              <a className="btn outline" href="#">Start building</a>
+              <a className="btn outline" href="https://dataflow.cohestra.dev">Start building</a>
             </div>
             <div className="price-card pop">
               <span className="pop-badge">MOST POPULAR</span>
@@ -364,7 +356,7 @@ export default function Home() {
               <div className="amount">$20<span>/mo</span></div>
               <div className="runs">50,000 workflow runs / mo</div>
               <ul><li>Everything in Starter</li><li>Lineage + monitoring</li><li>30-day run history</li></ul>
-              <a className="btn solid" href="#" style={{ background: "#fff", color: "var(--violet-deep)" }}>Get started</a>
+              <a className="btn solid" href="https://dataflow.cohestra.dev" style={{ background: "#fff", color: "var(--violet-deep)" }}>Get started</a>
             </div>
             <div className="price-card">
               <h3>Scale</h3>
@@ -395,7 +387,7 @@ export default function Home() {
       <footer>
         <div className="wrap">
           <a className="fbrand" href="#top">
-            <MedallionMark size={28} />
+            <img className="brand-mark brand-mark-small" src="/favicon.svg" alt="" />
             COHESTRA
           </a>
           <nav>
