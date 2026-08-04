@@ -7,18 +7,18 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://cohestra.dev"),
-  title: "Cohestra — Data doesn't just move here. It drives everything.",
-  description: "Cohestra DataFlow is a visual, durable data pipeline platform powered by Go and Temporal, with AI-assisted authoring and an open core.",
+  title: "Cohestra — DataFlow: pipelines that resume, not restart",
+  description: "DataFlow is a durable, visual data pipeline platform on Go + Temporal. Crashes resume instead of restarting — with lineage, monitoring, and audit built in. Open core, self-hostable.",
   openGraph: {
-    title: "Cohestra — Data doesn't just move here. It drives everything.",
-    description: "A visual, durable data pipeline platform powered by Go and Temporal, with AI-assisted authoring and an open core.",
+    title: "Cohestra — DataFlow: pipelines that resume, not restart",
+    description: "DataFlow is a durable, visual data pipeline platform on Go + Temporal. Crashes resume instead of restarting — with lineage, monitoring, and audit built in. Open core, self-hostable.",
     type: "website",
     images: [{ url: "/og.png", width: 1200, height: 630, alt: "Cohestra — Visual, durable data pipelines" }],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Cohestra DataFlow",
-    description: "A visual, durable data pipeline platform powered by Go and Temporal.",
+    title: "Cohestra — DataFlow: pipelines that resume, not restart",
+    description: "DataFlow is a durable, visual data pipeline platform on Go + Temporal. Crashes resume instead of restarting — with lineage, monitoring, and audit built in. Open core, self-hostable.",
     images: ["/og.png"],
   },
   alternates: {

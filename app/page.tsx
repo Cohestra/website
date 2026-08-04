@@ -80,12 +80,12 @@ export default function Home() {
       <section className="hero">
         <div className="wrap hero-grid">
           <div>
-            <p className="eyebrow">Open-core data infrastructure</p>
+            <p className="eyebrow">Durable pipeline orchestration · open core</p>
             <h1 style={{ marginTop: 16 }}>Data doesn&apos;t just move here. It drives everything.</h1>
             <p className="lede">
               Cohestra&apos;s first product, DataFlow, is a visual, durable data pipeline platform powered by Go and
-              Temporal. Build on a real canvas, ship with AI-assisted authoring, and trust every run to finish — even
-              the ones that crash halfway.
+              Temporal. Build on a real canvas, ship with AI-assisted authoring, and trust every run to finish —
+              even the ones that crash halfway.
             </p>
             <div className="cta-row">
               <a className="btn solid" href="https://dataflow.cohestra.dev/login">Get started →</a>
@@ -135,7 +135,7 @@ export default function Home() {
               <h3>For building the pipeline</h3>
               <ul>
                 <li><span className="ck2">✓</span><span>Visual canvas <b>instead of a wall of YAML</b> — drag, connect, ship.</span></li>
-                <li><span className="ck2">✓</span><span>AI-assisted authoring <b>drafts the pipeline</b>; you approve the steps.</span></li>
+                <li><span className="ck2">✓</span><span>AI-assisted authoring (beta) <b>drafts the pipeline</b> — you approve every step.</span></li>
                 <li><span className="ck2">✓</span><span>Open core — <b>self-host or run managed</b>.</span></li>
               </ul>
             </div>
@@ -298,9 +298,9 @@ export default function Home() {
           <h2 style={{ marginTop: 16 }}>Every run leaves a receipt.</h2>
           <p className="lede">Nine product surfaces, one durable core. This isn&apos;t a mockup of what DataFlow will do — it&apos;s what&apos;s already shipped.</p>
           <div className="stats">
-            <div className="stat"><b>9</b><span>Shipped product surfaces</span></div>
+            <div className="stat"><b>Resumes</b><span>Crashed runs continue, never restart</span></div>
             <div className="stat"><b>Go</b><span>+ Temporal durable runtime</span></div>
-            <div className="stat"><b>5M</b><span>Runs/mo at the top tier</span></div>
+            <div className="stat"><b>Canvas</b><span>Visual pipelines, no YAML sprawl</span></div>
             <div className="stat"><b>AGPL-3.0</b><span>Open core, self-hostable</span></div>
           </div>
         </div>
@@ -310,19 +310,21 @@ export default function Home() {
         <div className="wrap">
           <span className="kicker">HOW IT COMPARES</span>
           <h2 style={{ marginTop: 16 }}>Not every pipeline tool solves the same problem.</h2>
-          <p className="lede">Fivetran and Hevo are managed connector catalogs. Databricks is a full lakehouse compute platform. DataFlow is the visual, durable, AI-assisted layer in between — and the only one of the four you can self-host.</p>
+          <p className="lede">Fivetran and Hevo are managed connector catalogs. Databricks is a full lakehouse platform. Airflow is the orchestrator most teams start with — and outgrow. DataFlow is the durable, visual layer that replaces DAG babysitting, and the only one here that pairs a canvas with crash-proof execution you can self-host.</p>
           <div className="tblwrap">
             <table>
               <thead>
-                <tr><th>Feature</th><th>Fivetran</th><th>Hevo</th><th>Databricks</th><th className="us">DataFlow</th></tr>
+                <tr><th>Feature</th><th>Fivetran</th><th>Hevo</th><th>Databricks</th><th>Airflow</th><th className="us">DataFlow</th></tr>
               </thead>
               <tbody>
-                <tr><td className="feat">Visual pipeline canvas</td><td className="no">No</td><td className="part">Partial</td><td className="part">Partial</td><td className="yes us">Yes</td></tr>
-                <tr><td className="feat">AI-drafted pipelines</td><td className="no">No</td><td className="no">No</td><td className="part">Partial</td><td className="yes us">Yes</td></tr>
-                <tr><td className="feat">Self-hostable (open source)</td><td className="no">No</td><td className="no">No</td><td className="no">No</td><td className="yes us">Yes</td></tr>
-                <tr><td className="feat">Runtime lineage graph</td><td className="part">Partial</td><td className="part">Partial</td><td className="yes">Yes</td><td className="yes us">Yes</td></tr>
-                <tr><td className="feat">Draft → prod promotion gates</td><td className="no">No</td><td className="no">No</td><td className="part">Partial</td><td className="yes us">Yes</td></tr>
-                <tr><td className="feat">Pricing basis</td><td className="no">Per-row credits</td><td className="no">Event volume</td><td className="no">Compute (DBU)</td><td className="yes us">Per workflow run</td></tr>
+                <tr><td className="feat">Visual pipeline canvas</td><td className="no">No</td><td className="part">Partial</td><td className="part">Partial</td><td className="no">No</td><td className="yes us">Yes</td></tr>
+                <tr><td className="feat">AI-drafted pipelines</td><td className="no">No</td><td className="no">No</td><td className="part">Partial</td><td className="no">No</td><td className="yes us">Yes</td></tr>
+                <tr><td className="feat">Self-hostable (open source)</td><td className="no">No</td><td className="no">No</td><td className="no">No</td><td className="yes">Yes</td><td className="yes us">Yes</td></tr>
+                <tr><td className="feat">Runtime lineage graph</td><td className="part">Partial</td><td className="part">Partial</td><td className="yes">Yes</td><td className="no">No (plugins)</td><td className="yes us">Yes</td></tr>
+                <tr><td className="feat">Draft → prod promotion gates</td><td className="no">No</td><td className="no">No</td><td className="part">Partial</td><td className="no">No</td><td className="yes us">Yes</td></tr>
+                <tr><td className="feat">Pricing basis</td><td className="no">Per-row credits</td><td className="no">Event volume</td><td className="no">Compute (DBU)</td><td className="no">Free + ops time</td><td className="yes us">Per workflow run</td></tr>
+                <tr><td className="feat">Crash mid-run resumes</td><td className="part">Managed</td><td className="part">Managed</td><td className="part">Partial</td><td className="no">Restarts</td><td className="yes us">Yes</td></tr>
+                <tr><td className="feat">Connector catalog breadth</td><td className="yes">300+</td><td className="yes">150+</td><td className="part">Partial</td><td className="part">Community operators</td><td className="part us">Early (CDC, warehouse)</td></tr>
               </tbody>
             </table>
           </div>
