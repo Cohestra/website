@@ -208,11 +208,10 @@ export default function Home() {
               <div className="lineage-meta">
                 <span><b>4</b> nodes</span>
                 <span><b>3</b> edges</span>
-                <span><b>212ms</b> last hop</span>
               </div>
               <div className="slo-row">
-                <span className="slo-chip">✓ SLA · freshness under 15m</span>
-                <span className="slo-chip">✓ SLO · 99.5% success, 30d</span>
+                <span className="slo-chip">SLA · freshness tracking</span>
+                <span className="slo-chip">SLO · success-rate tracking</span>
               </div>
             </div>
           </div>
@@ -248,9 +247,9 @@ export default function Home() {
             </div>
             <div className="art-body">
               <div className="mon-grid">
-                <div className="mon-tile ok"><small>SUCCESS RATE</small><b>99.6%</b></div>
-                <div className="mon-tile warn"><small>P99 LATENCY</small><b>340ms</b></div>
-                <div className="mon-tile ok"><small>SLO BREACHES</small><b>0</b></div>
+                <div className="mon-tile ok"><small>SUCCESS RATE</small><b>—</b></div>
+                <div className="mon-tile warn"><small>P99 LATENCY</small><b>—</b></div>
+                <div className="mon-tile ok"><small>SLO BREACHES</small><b>—</b></div>
               </div>
               <div className="mon-spark">
                 {Array.from({ length: 12 }).map((_, i) => (
@@ -294,11 +293,11 @@ export default function Home() {
 
       <section className="band-dark">
         <div className="wrap">
-          <span className="kicker">PROOF, NOT PROMISES</span>
-          <h2 style={{ marginTop: 16 }}>Every run leaves a receipt.</h2>
-          <p className="lede">Nine product surfaces, one durable core. This isn&apos;t a mockup of what DataFlow will do — it&apos;s what&apos;s already shipped.</p>
+          <span className="kicker">BUILT ON</span>
+          <h2 style={{ marginTop: 16 }}>The architecture behind the bet.</h2>
+          <p className="lede">Pre-launch, building in public. Here&apos;s what the core is made of.</p>
           <div className="stats">
-            <div className="stat"><b>Resumes</b><span>Crashed runs continue, never restart</span></div>
+            <div className="stat"><b>Resumes</b><span>Crash mid-run continues, doesn&apos;t restart</span></div>
             <div className="stat"><b>Go</b><span>+ Temporal durable runtime</span></div>
             <div className="stat"><b>Canvas</b><span>Visual pipelines, no YAML sprawl</span></div>
             <div className="stat"><b>AGPL-3.0</b><span>Open core, self-hostable</span></div>
@@ -310,62 +309,25 @@ export default function Home() {
         <div className="wrap">
           <span className="kicker">HOW IT COMPARES</span>
           <h2 style={{ marginTop: 16 }}>Not every pipeline tool solves the same problem.</h2>
-          <p className="lede">Fivetran and Hevo are managed connector catalogs. Databricks is a full lakehouse platform. Airflow is the orchestrator most teams start with — and outgrow. DataFlow is the durable, visual layer that replaces DAG babysitting, and the only one here that pairs a canvas with crash-proof execution you can self-host.</p>
-          <div className="tblwrap">
-            <table>
-              <thead>
-                <tr><th>Feature</th><th>Fivetran</th><th>Hevo</th><th>Databricks</th><th>Airflow</th><th className="us">DataFlow</th></tr>
-              </thead>
-              <tbody>
-                <tr><td className="feat">Visual pipeline canvas</td><td className="no">No</td><td className="part">Partial</td><td className="part">Partial</td><td className="no">No</td><td className="yes us">Yes</td></tr>
-                <tr><td className="feat">AI-drafted pipelines</td><td className="no">No</td><td className="no">No</td><td className="part">Partial</td><td className="no">No</td><td className="yes us">Yes</td></tr>
-                <tr><td className="feat">Self-hostable (open source)</td><td className="no">No</td><td className="no">No</td><td className="no">No</td><td className="yes">Yes</td><td className="yes us">Yes</td></tr>
-                <tr><td className="feat">Runtime lineage graph</td><td className="part">Partial</td><td className="part">Partial</td><td className="yes">Yes</td><td className="no">No (plugins)</td><td className="yes us">Yes</td></tr>
-                <tr><td className="feat">Draft → prod promotion gates</td><td className="no">No</td><td className="no">No</td><td className="part">Partial</td><td className="no">No</td><td className="yes us">Yes</td></tr>
-                <tr><td className="feat">Pricing basis</td><td className="no">Per-row credits</td><td className="no">Event volume</td><td className="no">Compute (DBU)</td><td className="no">Free + ops time</td><td className="yes us">Per workflow run</td></tr>
-                <tr><td className="feat">Crash mid-run resumes</td><td className="part">Managed</td><td className="part">Managed</td><td className="part">Partial</td><td className="no">Restarts</td><td className="yes us">Yes</td></tr>
-                <tr><td className="feat">Connector catalog breadth</td><td className="yes">300+</td><td className="yes">150+</td><td className="part">Partial</td><td className="part">Community operators</td><td className="part us">Early (CDC, warehouse)</td></tr>
-              </tbody>
-            </table>
-          </div>
+          <p className="lede">Most teams start on Airflow and outgrow it — DAGs that restart from scratch on a crash, YAML sprawl, no visual layer. DataFlow&apos;s bet: a real canvas instead of DAG files, durable execution instead of restart-on-crash, self-hostable instead of vendor lock-in.</p>
+          <p className="lede" style={{ marginTop: 8 }}>
+            We&apos;re pre-launch. Rather than publish a feature-matrix bake-off we haven&apos;t run, we&apos;d rather you read the code and judge for yourself.
+          </p>
         </div>
       </section>
 
       <section id="pricing">
         <div className="wrap">
           <span className="kicker">PRICING</span>
-          <h2 style={{ marginTop: 16 }}>Priced by what actually runs.</h2>
-          <p className="lede">Every plan is DataFlow&apos;s durable execution, AI-assisted authoring, and the full canvas. The only thing that scales is how many runs a month you need.</p>
+          <h2 style={{ marginTop: 16 }}>Pricing, once we&apos;ve earned it.</h2>
+          <p className="lede">We&apos;re pre-launch and haven&apos;t priced managed plans yet — want real usage data first, not a guess. Self-hosting is free today, no limits.</p>
 
           <div className="pricing-grid">
-            <div className="price-card">
-              <h3>Free</h3>
-              <div className="amount">$0<span>/mo</span></div>
-              <div className="runs">500 workflow runs / mo</div>
-              <ul><li>Visual canvas</li><li>Community support</li><li>1 environment</li></ul>
-              <a className="btn outline" href="https://dataflow.cohestra.dev/login">Start free</a>
-            </div>
-            <div className="price-card">
-              <h3>Starter</h3>
-              <div className="amount">$10<span>/mo</span></div>
-              <div className="runs">10,000 workflow runs / mo</div>
-              <ul><li>Everything in Free</li><li>Email support</li><li>Dev + prod environments</li></ul>
-              <a className="btn outline" href="https://dataflow.cohestra.dev/login">Start building</a>
-            </div>
-            <div className="price-card pop">
-              <span className="pop-badge">MOST POPULAR</span>
-              <h3>Growth</h3>
-              <div className="amount">$20<span>/mo</span></div>
-              <div className="runs">50,000 workflow runs / mo</div>
-              <ul><li>Everything in Starter</li><li>Lineage + monitoring</li><li>30-day run history</li></ul>
-              <a className="btn solid" href="https://dataflow.cohestra.dev/login" style={{ background: "#fff", color: "var(--violet-deep)" }}>Get started</a>
-            </div>
-            <div className="price-card">
-              <h3>Scale</h3>
-              <div className="amount">$200<span>/mo</span></div>
-              <div className="runs">5,000,000 workflow runs / mo</div>
-              <ul><li>Everything in Growth</li><li>Dedicated capacity</li><li>Priority support + SLA</li></ul>
-              <a className="btn outline" href="#">Talk to us</a>
+            <div className="price-card pop" style={{ gridColumn: "1 / -1" }}>
+              <h3>Managed cloud</h3>
+              <div className="amount" style={{ fontSize: "1.1rem" }}>Pricing coming after early access</div>
+              <ul><li>Durable execution, AI-assisted authoring, full canvas</li><li>Talk to us if you want in early</li></ul>
+              <a className="btn solid" href="https://dataflow.cohestra.dev/login" style={{ background: "#fff", color: "var(--violet-deep)" }}>Get early access</a>
             </div>
           </div>
 
